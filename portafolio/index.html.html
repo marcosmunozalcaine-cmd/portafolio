@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Marcos Muñoz</title>
+    <style>
+    
+    body {
+        margin: 0;
+        font-family: monospace;
+        background-color: #000;
+        color: #006633
+;
+    }
+    #terminal {
+        padding: 20px;
+        height: 100vh;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;     /* Centra horizontalmente */
+        text-align: center;
+    }
+    .line {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+    input {
+        background: none;
+        border: none;
+        color:#a506f5;
+        outline: none;
+        font-family: monospace;
+        font-size: 1rem;
+        flex: 1;
+    }
+    .output {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    a {
+        color: #006633
+;
+        text-decoration: underline;
+    }
+    .typing::after {
+  content: '|';
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+body {
+    background: linear-gradient(-45deg, #ADD8E6,#FFFFFF, #ADD8E6,#FFFFFF);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    color: #006633
+; /* verde del texto */
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+</style>
+</head>
+<body>
+ <div id="terminal">
+    <div class="output typing" data-text="Hola, soy Marcos Muñoz, bienvenido a mi portafolio."></div>
+    <div class="line"><span>MarcosMuñoz@portafolio:~❯</span> <input type="text" id="input" autofocus></div>
+
+</div>
+
+<script>
+const input = document.getElementById('input');
+const terminal = document.getElementById('terminal');
+
+// ▸ Datos personalizados
+const info = `
+<b>Información sobre mí:</b><br>
+Soy Marcos Muñoz, estudiante de informática apasionado por la tecnología y la creación de soluciones digitales.<br>
+Me motiva aprender, resolver problemas y desarrollar proyectos profesionalmente.<br>
+Los valores personales que me definen: resolutivo, constante, adptable y empatico.
+`;
+
+const competencias  = `
+<b>Competencias personales:</b><br>
+- Creatividad: desarrollo ideas innovadoras en proyectos .<br>
+- Gestión de responsabilidades: realizo tareas con compromiso y las cumplo a tiempo y con organización.<br>
+- Resolución de problemas: identifico problemas y planteo soluciones practicas y eficientes.<br>
+- Comunicación y trabajo en equipo: colaboro en grupos y presento ideas de forma clara.
+`;
+
+const formación_complementaria=`
+<b>Logros y experiencias:</b><br>
+Curso CISCO básico de redes (22 horas)<br>
+Curso CISCO básico de hardware y computadora
+ (6 horas)<br>
+Curso básico de ciberseguridad en el teletrabajo (2 horas)<br>
+Curso de desarrollo de apps móviles (40 horas)<br>
+Curso de seguridad online en empresas (1hora)<br>
+Curso de productividad personal (40 horas)<br>
+Curso de analítica de clientes y marketing digital 
+(2 horas)
+`;
+
+const futuro = `
+<b>Ideas e intereses futuros:</b><br>
+Estoy decidido a continuar mi formación académica estudiando ASIR, con el objetivo de adquirir conocimientos sólidos en administración de sistemas y redes. Más adelante, planeo especializarme en ciberseguridad mediante un máster, profundizando en la protección de sistemas, análisis de vulnerabilidades y defensa ante posibles ataques. Me interesa desarrollar proyectos relacionados con sistemas y seguridad digital, aplicando los conocimientos adquiridos y explorando soluciones innovadoras que mejoren la eficiencia y la protección de la información. Aspiro a trabajar en entornos tecnológicos donde pueda aportar valor, colaborar en equipos y seguir aprendiendo sobre nuevas tecnologías y tendencias en ciberseguridad.
+`;
+
+const contacto = `
+<b>Contacto:</b><br>
+Email: marcosmunozalcaine@gmail.com<br>
+LinkedIn: <a href="https://www.linkedin.com/in/marcos-mu%C3%B1oz-alcaine-15565336a/" target="_blank">linkedin.com/in/marcos-muñoz-alcaine</a><br>
+Num telefono: 692954417<br>
+No dudes en contactar conmigo si necesitas más información
+`;
+
+function appendOutput(text) {
+    const div = document.createElement('div');
+    div.className = 'output';
+    div.innerHTML = text;
+    terminal.insertBefore(div, input.parentNode.nextSibling);
+    terminal.scrollTop = terminal.scrollHeight;
+}
+
+function showHelp() {
+    appendOutput(
+        `<b>Comandos disponibles:</b><br>
+        <b>info</b> - Información sobre mí<br>
+        <b>competencias</b> - Mis competencias emprendedoras<br>
+        <b>formación complementaria</b> - Mis cursos adicionales<br>
+        <b>futuro</b> - Ideas e intereses futuros<br>
+        <b>contacto</b> - Información de contacto`
+ );
+}
+
+// ▸ Mensaje inicial solo con "help - ver comandos"
+window.onload = function() {
+    appendOutput("<b>Escribe 'help' para ver los comandos disponibles.</b>");
+}
+
+input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+        const command = input.value.trim().toLowerCase();
+        appendOutput(`<div class="line"><span>MarcosMuñoz@portafolio:~$</span> ${input.value}</div>`);
+        input.value = '';
+        const outputs = document.querySelectorAll('.output');
+        outputs.forEach(o => o.remove());
+        switch(command){
+            case 'info':
+                appendOutput(info);
+                appendOutput("<b>Escribe 'help' para ver los comandos disponibles.</b>");
+                break;
+            case 'formación complementaria':
+                appendOutput(formación_complementaria)
+                appendOutput("<b>Escribe 'help' para ver los comandos disponibles.</b>");
+                break;
+                case 'competencias':
+                appendOutput(competencias)
+                appendOutput("<b>Escribe 'help' para ver los comandos disponibles.</b>");
+                break;
+            case 'logros':
+                appendOutput(logros);
+                appendOutput("<b>Escribe 'help' para ver los comandos disponibles.</b>");
+                break;
+            case 'futuro':
+                appendOutput(futuro);
+                appendOutput("<b>Escribe 'help' para ver los comandos disponibles.</b>");
+                break;
+            case 'contacto':
+                appendOutput(contacto);
+                appendOutput("<b>Escribe 'help' para ver los comandos disponibles.</b>");
+                break;
+            case 'help':
+                showHelp();
+                appendOutput("<b>Escribe 'help' para ver los comandos disponibles.</b>");
+                break;
+            default:
+                appendOutput(`Comando no encontrado: ${command}. Escribe 'help' para ver los comandos.`);
+        }
+    }
+});
+// NUEVO: animación typewriter
+function typeWriter(element) {
+    const text = element.getAttribute('data-text');
+    element.textContent = '';
+    let i = 0;
+    const speed = 50; // milisegundos por letra
+
+    function type() {
+        if(i < text.length){
+            element.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+    type();
+}
+
+
+window.onload = function() {
+    const typers = document.querySelectorAll('.typing');
+    typers.forEach(t => typeWriter(t));
+    appendOutput("<b>Escribe 'help' para ver los comandos disponibles.</b>");
+}
+function typeWriterOutput(element, text, speed = 30) {
+    element.textContent = '';
+    let i = 0;
+
+    function type() {
+        if(i < text.length){
+            element.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+    type();
+}
+</script>
+</body>   
+</html>
